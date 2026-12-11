@@ -1,0 +1,70 @@
+{
+  "grid": "4x4",
+  "rows": [
+    {
+      "image_id": "dmg_01",
+      "evidence_ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "som_box": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "iou_som": 0.1277,
+      "iou_free": 0.1559,
+      "iou_oracle_grid": 0.5109,
+      "trace_id": "a823c5685c214b12"
+    },
+    {
+      "image_id": "inv_01",
+      "evidence_ids": [
+        15
+      ],
+      "som_box": [
+        500,
+        750,
+        750,
+        1000
+      ],
+      "iou_som": 0.088,
+      "iou_free": 0.7999,
+      "iou_oracle_grid": 0.1377,
+      "trace_id": "63a298eb7fb049b8"
+    },
+    {
+      "image_id": "pod_01",
+      "evidence_ids": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "som_box": [
+        0,
+        750,
+        1000,
+        1000
+      ],
+      "iou_som": 0.19,
+      "iou_free": 0.2925,
+      "iou_oracle_grid": 0.3621,
+      "trace_id": "09ecb182c2b747fe"
+    }
+  ]
+}

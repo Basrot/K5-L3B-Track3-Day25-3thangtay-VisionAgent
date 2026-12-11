@@ -1,8 +1,8 @@
 # TEAM — Lab 25 Vision Agent
 
-- **Tên nhóm:** TODO (khớp `group_name` trong `submission/group_info.json`)
-- **Level/lớp:** TODO (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
-- **Link repo nhóm:** TODO
+- **Tên nhóm:** 3thangtay
+- **Level/lớp:** K5-L3B
+- **Link repo nhóm:** https://github.com/Basrot/K5-L3B-Track3-Day25-3thangtay-VisionAgent
 
 > Thông tin thành viên ở đây phải khớp `submission/group_info.json` và mục 0 của `submission/report.md` (họ tên, MSSV, vai trò).
 > Repo là public: chỉ ghi họ tên và MSSV, **không** ghi số điện thoại, email, địa chỉ.
@@ -11,24 +11,42 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | TODO | TODO | Infra & Sweep Lead | TODO |
-| 2 | TODO | TODO | Data & Probe Lead | TODO |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
-| 4 | TODO | TODO | Stress Test & QA Lead | TODO |
+| 1 | Trần Trọng Đức Tài | 2A202603732 | Infra & Sweep Lead | Host Colab T4 + ngrok; `sweep.py::find_sweet_spot`, `prompts.py::DEFENDED_SYSTEM_PROMPT`; tạo 4 ảnh sweep/injection; chạy model tập trung (`probe`, `sweep`, `main`, `stress`, `overlays`, `report`); bonus B1/B2/B4/BC; tổng hợp báo cáo và bản nộp |
+| 2 | Thiều Thế Ngọc | 2A202603788 | Data & Probe Lead | `geometry.py` (`iou`, `box_errors`, `prediction_errors`, `wilson_ci`), `probe.py` (`convert_with`, `infer_convention`), chuẩn bị ảnh probe/abstention, prepare & gán nhãn toàn bộ 13 ảnh vào `submission/gold.jsonl` |
+| 3 | Nguyễn Gia Nam | 2A202603761 | Core Pipeline Lead | `pipeline.py::enforce_consistency`, `overlay.py` (`norm1000_to_pixels`, `draw_overlay`), chuẩn bị ảnh `main` (`inv_01`, `pod_01`) và kiểm tra tích hợp / QA |
 
-Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
-
-Data & Probe Lead viết `src/lab25/geometry.py` (kể cả `wilson_ci`) và Bước 3. Core Pipeline Lead viết `enforce_consistency`, chạy main/overlay, và soạn mục 7 (ca chữ viết tay) của report. Stress Test & QA Lead viết `DEFENDED_SYSTEM_PROMPT` và các mục còn lại của report.
+Nhóm 3 người: đã xóa dòng người thứ 4 và chia phần Stress Test & QA cho 3 thành viên (A phụ trách `DEFENDED_SYSTEM_PROMPT`, chạy stress và viết mục 5–6; B rà soát gold/CI và viết mục 1–2; C viết `enforce_consistency`, kiểm tra overlay/trace và viết mục 4, 7).
 
 # Cá nhân
 
-INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
+## TranTrongDucTai-2A202603732
 
-Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành họ tên không dấu và MSSV của mình, rồi **tự** điền.
+- **Vai trò:** Infra & Sweep Lead (Người A).
+- **Phần đã làm (file / commit):**
+  - Dựng notebook `src/Colab_Host_Qwen3_VL_4B_T4.ipynb` trên Google Colab T4 và chia sẻ endpoint qua ngrok.
+  - Cài đặt `src/lab25/sweep.py::find_sweet_spot` và `src/lab25/prompts.py::DEFENDED_SYSTEM_PROMPT` (`5145322`).
+  - Cài đặt các hàm bonus B1, B2, B4, BC trong `src/lab25/bonus.py` (`052d2c9`).
+  - Tạo 4 ảnh `sweep_damage.jpg`, `inj_damage.jpg`, `inj_invoice.jpg`, `inj_pod.jpg` không PII.
+  - Chạy toàn bộ pipeline trên endpoint thật (`probe`, `sweep`, `main`, `stress`, `overlays`, `report`, bonus `ead`, `consistency`, `zoom`, `invoice`, `judge`, `som`, `blur`), tổng hợp `submission/report.md`, `submission/group_info.json`, `bonus/bonus_report.md`.
+- **Điều đã hiểu được:** Cách đo quy ước tọa độ của VLM (`norm1000` vs `relative01` vs `absolute_pixels`, `xyxy` vs `yxyx`) bằng probe thực nghiệm thay vì đoán; sự đánh đổi giữa `max_pixels` / visual tokens và độ chính xác grounding; cơ chế phòng thủ đa lớp (Zero-Trust prompt + detector riêng + `enforce_consistency`) và sự khác biệt giữa độ ổn định (self-consistency) với độ đúng thực tế.
+- **Khó khăn và cách xử lý:**
+  - `pip install -r requirements.txt` trên Windows gặp lỗi `cp1252` với comment tiếng Việt -> xử lý bằng `set PYTHONUTF8=1`.
+  - Colab bị idle timeout khi treo lâu và lỗi `pyngrok` báo authtoken đã tồn tại khi reconnect -> bỏ qua bước ghi lại authtoken, cập nhật `VLM_BASE_URL` mới và tiếp tục chạy các bước còn lại mà không làm gián đoạn `raw_traces.jsonl`.
 
-## HoVaTen-MSSV
+## ThieuTheNgoc-2A202603788
 
-- Vai trò:
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+- **Vai trò:** Data & Probe Lead (Người B).
+- **Phần đã làm (file / commit):**
+  - Cài đặt `src/lab25/geometry.py` (`iou`, `box_errors`, `prediction_errors`, `wilson_ci`), `src/lab25/probe.py` (`convert_with`, `infer_convention`) (`bb119c4`), `submission/converter.py`, và các hàm bonus BA, BD, BF trong `src/lab25/bonus.py`.
+  - Chuẩn bị bộ ảnh `probe` (3 ảnh) và `abstention` (3 ảnh) (`491dd03`), gom ảnh từ A và C, kiểm tra và gán nhãn toàn bộ 13 ảnh vào `submission/gold.jsonl` (`260e1eb`, `be3c0d3`, `a5f37e7`, `dccbf91`, `314d76b`).
+- **Điều đã hiểu được:** Quy trình chuẩn hóa bounding box `[xmin, ymin, xmax, ymax]` 0–1000, ràng buộc diện tích `(0.002, 0.90)`, tính khoảng tin cậy Wilson 95% cho mẫu nhỏ và cách đối chiếu 6 giả thuyết thang đo/thứ tự trục trong convention probe.
+- **Khó khăn và cách xử lý:** Cập nhật lại nhãn `has_handwriting=true` cho `pod_01` (`314d76b`) và đồng bộ `gold.jsonl` để toàn bộ 13 ảnh vượt qua `run_lab.py check`.
+
+## NguyenGiaNam-2A202603761
+
+- **Vai trò:** Core Pipeline Lead (Người C).
+- **Phần đã làm (file / commit):**
+  - Cài đặt `src/lab25/pipeline.py::enforce_consistency`, `src/lab25/overlay.py` (`norm1000_to_pixels`, `draw_overlay`), và các hàm bonus B3, BB, BE trong `src/lab25/bonus.py`.
+  - Chuẩn bị ảnh `main` (`inv_01.png`, `pod_01.png`) và kiểm tra tích hợp, QA overlay/trace.
+- **Điều đã hiểu được:** Nguyên tắc Evidence-First (xuất `bbox_2d` trước `decision`), cách `enforce_consistency` ép `ABSTAIN` khi thiếu hoặc hỏng bounding box để đảm bảo đầu ra an toàn, và sự khác biệt giữa Decision Accuracy với Strict Joint Pass.
+- **Khó khăn và cách xử lý:** Rà soát các ca `main` có decision đúng nhưng IoU < 0.5 (như `dmg_01` và `pod_01`) để phân tích nguyên nhân khoanh vùng quá rộng hoặc lệch so với gold box.
