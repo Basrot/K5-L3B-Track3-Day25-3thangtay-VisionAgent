@@ -1,5 +1,7 @@
 <p align="center"><img src="guide/assets/hero.svg" alt="Track 3 · Day 25 · Vision Agent" width="100%"></p>
 
+> **Trạng thái nhóm:** code C và công cụ review đã tích hợp; gói kết quả vẫn chờ API và dữ liệu cuối, chưa xác nhận đủ điều kiện nộp. Xem [phần C đã xong và việc A/B cần làm](docs/person-c-main-handoff.md).
+
 <p align="center">
 <img src="https://img.shields.io/badge/Track-3-1d4ed8"> <img src="https://img.shields.io/badge/Day-25-0b1f4d">
 <img src="https://img.shields.io/badge/Model-Qwen3--VL--4B-7c3aed"> <img src="https://img.shields.io/badge/GPU-Colab%20T4-f59e0b">

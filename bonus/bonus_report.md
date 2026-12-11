@@ -1,5 +1,7 @@
 # Lab 25 — Bonus Report (Nhóm 3thangtay)
 
+> **Snapshot trước khi thay POD; chưa xác nhận hoàn tất bonus.** Zoom/CER POD đo chữ gõ Word, labels/judge chưa có người duyệt độc lập theo xác nhận người dùng. Không dùng các mục này khai đạt B3/BB/BD hoặc đủ 10 điểm. Nguồn ảnh và các mục phụ thuộc ảnh cuối cần kiểm lại; xem docs/person-c-main-handoff.md. Những khẳng định hoàn thành bên dưới là nội dung báo cáo cũ, được giữ để đối chiếu.
+
 Báo cáo phần mở rộng chạy trên endpoint thật `Qwen/Qwen3-VL-4B-Instruct` (Colab T4). Mọi trace bonus được ghi riêng vào `bonus/bonus_traces.jsonl`, không chạm vào `submission/raw_traces.jsonl`. Tổng cộng nhóm hoàn thành **9 bài** (**B1, B3, B4, BA, BB, BC, BD, BE, BF** = 11 điểm theo bảng `BONUS.md`, tối đa cộng **10 điểm**).
 
 ---

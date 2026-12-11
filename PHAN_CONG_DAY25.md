@@ -131,7 +131,7 @@ Chuỗi phụ thuộc chính: ảnh + endpoint + geometry/probe → converter �
 
 ### Quy ước Git và trace
 
-- Code làm trên nhánh riêng: `codex/day25-tai-infra`, `codex/day25-ngoc-data-probe`, `codex/day25-nam-core`. Không đổi tên/chữ ký hàm TODO, không sửa file PROVIDED để né protocol.
+- Code làm trên nhánh riêng: `feature/vision-infrastructure`, `feature/vision-data-probe`, `feature/vision-evidence-pipeline`. Không đổi tên/chữ ký hàm TODO, không sửa file PROVIDED để né protocol.
 - Bàn giao theo file/hàm và commit SHA; tích hợp `box_errors` trước, sau đó geometry/probe/converter, rồi các phần còn lại khi sẵn sàng.
 - Chỉ máy Người A ghi trace và output model. Khi chạy, dùng checkout tích hợp có đủ code mới nhất.
 - Trước lượt chạy mới: pull bản tích hợp; sau lượt chạy: commit/push trace cùng artifact liên quan ngay. Không chuyển quyền ghi trace giữa hai máy khi chưa đồng bộ.

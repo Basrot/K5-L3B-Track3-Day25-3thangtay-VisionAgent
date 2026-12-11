@@ -1,5 +1,7 @@
 # Lab 25 — Báo cáo nhóm: Decision-with-Region Evidence (Qwen3-VL-4B host trên Colab T4)
 
+> **Snapshot lịch sử A 0070578, chưa phải báo cáo cuối.** POD ở bộ này là ảnh Word gõ chữ; khai báo handwriting trong nội dung cũ chưa đúng nguồn. Ảnh/nhãn chữ ký thật đã gán ở nhánh feature nhưng chưa chạy API. Zoom/CER cũ đo chữ gõ; BD chưa có người duyệt độc lập. Nguồn BYOD cần chốt. Không dùng báo cáo này tự xác nhận đủ điều kiện nộp; xem docs/person-c-main-handoff.md.
+
 **Nhóm:** 3thangtay  
 **Model & hạ tầng:** `Qwen/Qwen3-VL-4B-Instruct`, 4-bit NF4 trên Google Colab GPU T4, phục vụ qua FastAPI OpenAI-compatible và tunnel ngrok.
 
@@ -9,7 +11,7 @@
 |---|---|---|---|
 | Trần Trọng Đức Tài | 2A202603732 | Infra & Sweep Lead | Host Colab T4 + ngrok; `sweep.py::find_sweet_spot`, `prompts.py::DEFENDED_SYSTEM_PROMPT`; tạo 4 ảnh sweep/injection; chạy model tập trung và tổng hợp nộp bài |
 | Thiều Thế Ngọc | 2A202603788 | Data & Probe Lead | `geometry.py`, `probe.py`; chuẩn bị ảnh probe/abstention; gán nhãn và chốt 13 dòng `submission/gold.jsonl` |
-| Nguyễn Gia Nam | 2A202603761 | Core Pipeline Lead | `pipeline.py::enforce_consistency`, `overlay.py`; chuẩn bị ảnh `main` (`inv_01`, `pod_01`) và kiểm tra tích hợp/QA |
+| Nguyễn Gia Nam | 2A202603761 | Core Pipeline Lead; Main, Overlay & QA | `pipeline.py::enforce_consistency`, `overlay.py`, công cụ review/trace và test C; chuẩn bị/gán POD chữ ký gốc, kiểm tra tích hợp/QA |
 
 ## 1. Dataset (BYOD)
 
