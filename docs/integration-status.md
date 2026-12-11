@@ -28,9 +28,9 @@ Log và summary tại `outputs/person_c/integrated_suite.log`, `integration_chec
 
 ## Endpoint thật và phần chờ
 
-Endpoint A do người dùng cung cấp đã phản hồi **HTTP 401** khi ping không có key. Cần `VLM_API_KEY` đúng từ A. Không commit key hoặc gửi key trong PR. Có thể lưu cấu hình vào `.env` cục bộ (đã được gitignore), rồi nạp vào môi trường của lệnh chạy; client PROVIDED không tự đọc .env.
+Đã khắc phục HTTP 401 bằng key người dùng lưu cục bộ trong `.env`: ping thật trả `pong`. Không commit key hoặc gửi key trong PR. Client PROVIDED không tự đọc .env; script chạy thử nạp cấu hình vào môi trường mà không in key.
 
-Sau khi có key cần ping lại, chạy probe thật để B chốt converter, rồi thử hai ảnh bằng trace riêng dưới outputs. Kết quả thử hai ảnh không thay cho main đủ 3 ảnh của bài nộp. Chờ ảnh POD tự chụp trước khi chốt main chính thức, handwriting report và nhãn độc lập BD.
+Đã chạy thử hai ảnh với endpoint thật: xem [live-smoke-results.md](live-smoke-results.md). Convention norm1000/xyxy được đo trên 3 probe synthetic gọi endpoint thật, chỉ áp dụng vào converter tạm dưới outputs. B vẫn cần probe BYOD để chốt convention production. Kết quả thử hai ảnh không thay cho main đủ 3 ảnh của bài nộp. Chờ ảnh POD tự chụp trước khi chốt main chính thức, handwriting report và nhãn độc lập BD.
 
 ## Mẫu POD
 
