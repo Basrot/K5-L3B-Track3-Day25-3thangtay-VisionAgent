@@ -4,6 +4,8 @@ Trạng thái: đã chuẩn bị invoice để in; **chưa có hai ảnh main ch
 
 Cập nhật: đã nhận screenshot Word POD/invoice, lưu vào main dưới dạng candidate và chạy thử Qwen thật. Xem [kết quả và artifact kiểm chứng](experiments/main-candidates-20261211/README.md). Invoice đọc rõ; POD vẫn chưa có chữ viết tay thật. Chưa có damage/gold, nên bộ main chưa hoàn chỉnh.
 
+Cập nhật tiếp: đã thêm `dmg_01.jpg` là ảnh điện thoại vỡ kính từ nguồn PxHere CC0 theo yêu cầu tự tìm ảnh; xem [bàn giao damage](damage-handoff.md). Hiện main có đủ 3 file candidate, nhưng nguồn damage chưa đáp ứng xác nhận ảnh do nhóm tạo, chưa có handwriting thật hoặc gold độc lập; không coi bộ main đã chốt.
+
 README mục 2 cho phép tự chụp/tự tạo chứng từ, nhưng README dòng 99 và 237 cảnh báo grader không chấp nhận ảnh synthetic. Phương án hiện tại: tạo chứng từ mẫu, in ra và tự chụp; damage dùng vật thể thật. Không xoá metadata để biến ảnh synthetic thành ảnh thật.
 
 ## Invoice — inv_01
