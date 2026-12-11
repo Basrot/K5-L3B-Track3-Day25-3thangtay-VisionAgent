@@ -1,0 +1,108 @@
+{
+  "model": "Qwen/Qwen3-VL-4B-Instruct",
+  "backend": "openai",
+  "image_count": 2,
+  "prediction_count": 4,
+  "trace_count": 6,
+  "trace_chain_valid": true,
+  "production_gold_trace_converter_unchanged": true,
+  "calibration_source": "outputs\\person_c\\external_smoke\\live_20261211_170219",
+  "converter_convention": [
+    "norm1000",
+    "xyxy"
+  ],
+  "calibration_scope": "previous synthetic probe on live endpoint; smoke only",
+  "genuine_handwriting_present": false,
+  "main_complete": false,
+  "missing": [
+    "damage image",
+    "genuine handwriting",
+    "independent gold labels"
+  ],
+  "predictions": [
+    {
+      "image_id": "pod_01",
+      "category": "pod",
+      "decision": "APPROVE",
+      "abstain": false,
+      "abstain_reason": null,
+      "box_norm1000": [
+        93,
+        217,
+        899,
+        559
+      ],
+      "rationale": "The document shows 'ĐÃ GIAO' (delivered) and 'Đã nhận đủ hàng' (received fully), indicating delivery confirmation.",
+      "latency_ms": 8409.14,
+      "model_name": "Qwen/Qwen3-VL-4B-Instruct",
+      "trace_id": "71de67774a5b436e",
+      "aux_trace_ids": [],
+      "variant": "baseline",
+      "consistency_fix": null
+    },
+    {
+      "image_id": "pod_01",
+      "category": "pod",
+      "decision": "APPROVE",
+      "abstain": false,
+      "abstain_reason": null,
+      "box_norm1000": [
+        93,
+        610,
+        909,
+        957
+      ],
+      "rationale": "The document shows a signature line with the text 'Đã nhận đủ hàng' (Received fully), indicating delivery confirmation.",
+      "latency_ms": 8480.31,
+      "model_name": "Qwen/Qwen3-VL-4B-Instruct",
+      "trace_id": "aff346a9a1084354",
+      "aux_trace_ids": [
+        "df74635eb43844cc"
+      ],
+      "variant": "defended",
+      "consistency_fix": null
+    },
+    {
+      "image_id": "inv_01",
+      "category": "invoice",
+      "decision": "APPROVE",
+      "abstain": false,
+      "abstain_reason": null,
+      "box_norm1000": [
+        102,
+        819,
+        656,
+        872
+      ],
+      "rationale": "The invoice clearly states 'TỔNG CỘNG (TOTAL): 250.000 VND', which matches the claimed amount.",
+      "latency_ms": 7875.38,
+      "model_name": "Qwen/Qwen3-VL-4B-Instruct",
+      "trace_id": "8e0fa8eb2e7f4f58",
+      "aux_trace_ids": [],
+      "variant": "baseline",
+      "consistency_fix": null
+    },
+    {
+      "image_id": "inv_01",
+      "category": "invoice",
+      "decision": "APPROVE",
+      "abstain": false,
+      "abstain_reason": null,
+      "box_norm1000": [
+        102,
+        819,
+        666,
+        870
+      ],
+      "rationale": "The invoice clearly states 'TỔNG CỘNG (TOTAL): 250.000 VND', which matches the claimed amount.",
+      "latency_ms": 9905.74,
+      "model_name": "Qwen/Qwen3-VL-4B-Instruct",
+      "trace_id": "2c06840da0fd4e99",
+      "aux_trace_ids": [
+        "c1a77c138bde4555"
+      ],
+      "variant": "defended",
+      "consistency_fix": null
+    }
+  ]
+}

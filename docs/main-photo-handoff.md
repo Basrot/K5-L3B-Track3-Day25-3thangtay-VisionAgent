@@ -2,6 +2,8 @@
 
 Trạng thái: đã chuẩn bị invoice để in; **chưa có hai ảnh main chụp thật để gán nhãn/nộp**. Không dùng hai ảnh mạng của smoke test hoặc ảnh AI thay cho ảnh BYOD.
 
+Cập nhật: đã nhận screenshot Word POD/invoice, lưu vào main dưới dạng candidate và chạy thử Qwen thật. Xem [kết quả và artifact kiểm chứng](experiments/main-candidates-20261211/README.md). Invoice đọc rõ; POD vẫn chưa có chữ viết tay thật. Chưa có damage/gold, nên bộ main chưa hoàn chỉnh.
+
 README mục 2 cho phép tự chụp/tự tạo chứng từ, nhưng README dòng 99 và 237 cảnh báo grader không chấp nhận ảnh synthetic. Phương án hiện tại: tạo chứng từ mẫu, in ra và tự chụp; damage dùng vật thể thật. Không xoá metadata để biến ảnh synthetic thành ảnh thật.
 
 ## Invoice — inv_01
