@@ -1,5 +1,7 @@
 # Phần C — rà soát sau khi chạy damage mới, 11/12/2026
 
+**Trạng thái sau khi người dùng giao C trực tiếp chạy probe:** [real-probe-candidate-run.md](real-probe-candidate-run.md). Đã nhận B dccbf91 (13 gold candidate), đo/chốt converter norm1000/xyxy bằng API thật, 117 test pass; chạy main 3/stress 12/sweep 4, 15 overlay và BE 3 ảnh. Report/review chuẩn vẫn chặn thiếu handwriting. Các dòng chờ converter/thiếu gold POD bên dưới là lịch sử trước lượt mới này.
+
 Phần code C đã triển khai và có kiểm thử. **Phần thực nghiệm/báo cáo C chưa hoàn tất.** Tài liệu này là trạng thái hiện tại, thay cho các snapshot ban đầu trong handoff/integration-status.
 
 **Cập nhật sau cùng:** đã tích hợp gold damage B `a5f37e7` bằng merge `931337e`: gold hiện 12 dòng, main có damage + invoice, chỉ còn thiếu gold POD. Đã review damage: IoU 0.1559 ở cả hai variant, decision đúng nhưng strict joint fail; invoice giữ kết quả ở dưới. Đã bổ sung BE pilot damage (IoU SoM 0.1277, free 0.1559, oracle 0.5109), bản nháp báo cáo và tin nhắn bàn giao [A/B](next-actions-A-B.md). Chạy kiểm thử C mới nhất: 48 passed, 9 deselected. Xem [person-c-report-draft.md](person-c-report-draft.md) để dùng kết quả đã có; các dòng “chưa có gold damage” dưới đây là snapshot trước cập nhật này.

@@ -1,5 +1,7 @@
 # Tin nhắn bàn giao để hoàn tất phần C
 
+**Cập nhật thay các việc đã được làm bên dưới:** người dùng đã giao C trực tiếp chạy probe/cập nhật converter. Đã nhận B dccbf91, chạy probe xác nhận và chốt norm1000/xyxy, 117 test pass, đủ 3 main/12 stress/4 sweep và BE 3 candidate. A/B nhận bản mới trước khi chạy tiếp, không tạo/merge chuỗi trace độc lập. Việc còn lại: nguồn BYOD, handwriting thật và B3/BB, thông tin nhóm/QA. Xem [lượt mới nhất](real-probe-candidate-run.md); không cần chạy lại chỉ để chốt hai hằng số trên bộ hiện tại.
+
 Nhánh tích hợp: `feature/vision-evidence-pipeline`. Tài liệu kết quả mới: [person-c-report-draft.md](person-c-report-draft.md). Đã nhận B đến `a5f37e7` và A đến `052d2c9`; không cần làm lại code/nhãn đã có.
 
 ## Gửi A
