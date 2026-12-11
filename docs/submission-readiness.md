@@ -1,5 +1,7 @@
 # Rà soát hoàn thiện — 11/12/2026
 
+**Cập nhật sau đồng bộ main 0070578:** xem [resolution-status.md](resolution-status.md). Thông tin A/B và conflict Git đã được xử lý; canonical hiện là gói A (28 main trace + 74 bonus), bộ C trước đây được lưu riêng. Các dòng còn thiếu A/B hoặc canonical C dưới đây là snapshot lịch sử, không phải trạng thái mới nhất.
+
 ## Đã hoàn thiện trên nhánh feature/vision-evidence-pipeline
 
 - Tích hợp lịch sử A mới đến 28796d0/main d98729e bằng merge 50eeeb9. Lượt A được giữ nguyên riêng ở docs/experiments/person-a-reference-run; giữ một bộ canonical C có 28 trace, 3 main, 12 stress, 4 sweep, 15 overlay. Không nối hai chuỗi có common prefix bằng 0.

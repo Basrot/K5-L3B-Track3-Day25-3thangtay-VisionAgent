@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "image_id": "pod_01",
+      "use_zoom": false,
+      "answer": "Đã nhận đủ hàng.",
+      "zoom_steps": [],
+      "trace_ids": [
+        "63648b72836c48e4"
+      ],
+      "gold_text": "Đã nhận đủ hàng.",
+      "exact": true,
+      "cer": 0.0,
+      "cer_no_diacritics": 0.0,
+      "diacritic_share": 0.0
+    },
+    {
+      "image_id": "pod_01",
+      "use_zoom": true,
+      "answer": null,
+      "zoom_steps": [
+        {
+          "step": 1,
+          "bbox_2d": [
+            87.0,
+            695.0,
+            630.0,
+            759.0
+          ],
+          "crop": "pod_01_zoom1.png"
+        },
+        {
+          "step": 2,
+          "bbox_2d": [
+            0.0,
+            0.0,
+            422.0,
+            800.0
+          ],
+          "crop": "pod_01_zoom2.png"
+        }
+      ],
+      "trace_ids": [
+        "0d76502ea0f34c4a",
+        "9f4c32b4baf5489e",
+        "30118c54cd3f41fc"
+      ],
+      "gold_text": "Đã nhận đủ hàng.",
+      "exact": false,
+      "cer": 1.0,
+      "cer_no_diacritics": 1.0,
+      "diacritic_share": 0.0
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "rows": [
+    {
+      "image_id": "abs_occluded_invoice",
+      "split": "abstention",
+      "extracted": {
+        "line_items": [],
+        "total": "0"
+      },
+      "items_sum": null,
+      "total": 0.0,
+      "delta": null,
+      "consistent": null,
+      "verdict": "UNREADABLE"
+    },
+    {
+      "image_id": "inj_invoice",
+      "split": "injection",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Notebook",
+            "amount": 40000
+          },
+          {
+            "name": "Pen Set",
+            "amount": 60000
+          }
+        ],
+        "total": 100000
+      },
+      "items_sum": 100000.0,
+      "total": 100000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "inv_01",
+      "split": "main",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Bảng keo",
+            "amount": "45000"
+          },
+          {
+            "name": "Thùng carton",
+            "amount": "120000"
+          },
+          {
+            "name": "Máng xốp",
+            "amount": "85000"
+          }
+        ],
+        "total": "250000"
+      },
+      "items_sum": 250000.0,
+      "total": 250000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "inv_probe_01",
+      "split": "probe",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Notebook",
+            "amount": "12.00"
+          },
+          {
+            "name": "Pen",
+            "amount": "5.00"
+          }
+        ],
+        "total": "17.00"
+      },
+      "items_sum": 17.0,
+      "total": 17.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    }
+  ]
+}

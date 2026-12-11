@@ -29,7 +29,7 @@
       "iou_som": 0.1277,
       "iou_free": 0.1559,
       "iou_oracle_grid": 0.5109,
-      "trace_id": "7ee4a14293cd4a0d"
+      "trace_id": "a823c5685c214b12"
     },
     {
       "image_id": "inv_01",
@@ -45,7 +45,7 @@
       "iou_som": 0.088,
       "iou_free": 0.7999,
       "iou_oracle_grid": 0.1377,
-      "trace_id": "10f33a9a279743b6"
+      "trace_id": "63a298eb7fb049b8"
     },
     {
       "image_id": "pod_01",
@@ -62,9 +62,9 @@
         1000
       ],
       "iou_som": 0.19,
-      "iou_free": 0.2194,
+      "iou_free": 0.2925,
       "iou_oracle_grid": 0.3621,
-      "trace_id": "8648682b75504e66"
+      "trace_id": "09ecb182c2b747fe"
     }
   ]
 }

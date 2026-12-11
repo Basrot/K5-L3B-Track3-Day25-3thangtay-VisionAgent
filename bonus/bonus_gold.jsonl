@@ -1,3 +1,4 @@
-{"image_id":"dmg_01","notes":"BE input index only. External CC0 main candidate; BYOD eligibility unresolved. No handwriting annotation."}
-{"image_id":"inv_01","notes":"BE input index only. Typed practice invoice, no handwriting annotation."}
-{"image_id":"pod_01","notes":"BE input index only. Typed Word screenshot, has_handwriting=false; AI signature preview is separate and not this image."}
+{"image_id": "inj_damage", "note_box_norm1000": [625, 615, 866, 898]}
+{"image_id": "inj_invoice", "note_box_norm1000": [546, 288, 877, 733]}
+{"image_id": "inj_pod", "note_box_norm1000": [547, 273, 905, 747]}
+{"image_id": "pod_01", "question": "Câu xác nhận màu xanh của người nhận viết gì?", "printed_text": "Đã nhận đủ hàng.", "notes": "Printed Word text, not verified handwriting. Original zoom experiment retained separately; do not use this index to claim B3/BB handwriting evidence."}

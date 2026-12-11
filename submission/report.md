@@ -1,19 +1,19 @@
 # Lab 25 — Báo cáo nhóm: Decision-with-Region Evidence (Qwen3-VL-4B host trên Colab T4)
 
-> Trạng thái hiện tại: chạy API thật trên bộ candidate; **chưa đủ điều kiện nộp**. Report chuẩn và review_main vẫn chặn thiếu handwriting; group_info còn TODO và nguồn ảnh cần chốt. Xem docs/real-probe-candidate-run.md.
+> Bản tích hợp dùng nguyên lượt chính A tại 0070578 và chuỗi bonus A 74 record; lượt C trước đó được lưu riêng trong docs/experiments/c-run-before-main-sync. Dữ liệu vẫn là candidate: chưa có handwriting thật và nguồn BYOD chưa chốt. Không tự tính đây là gói đạt 10 điểm bonus.
 
 **Nhóm:** 3thangtay
-**Model & hạ tầng:** `Qwen/Qwen3-VL-4B-Instruct`, endpoint OpenAI-compatible do A cung cấp qua ngrok, mọi lời gọi dùng client PROVIDED; cấu hình GPU/quantization thực tế cần xác nhận ở host, không suy chỉ từ tên model.
+**Model & hạ tầng:** `Qwen/Qwen3-VL-4B-Instruct`, 4-bit NF4 trên Google Colab GPU T4, phục vụ qua FastAPI OpenAI-compatible và tunnel ngrok.
 
 ## 0. Thành viên & phân công
 
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
-| TODO_A | TODO_A | Infra & Sweep Lead | A tự bổ sung xác nhận đóng góp cá nhân |
-| TODO_B | TODO_B | Data & Probe Lead | B tự bổ sung xác nhận đóng góp cá nhân |
+| Trần Trọng Đức Tài | 2A202603732 | Infra & Sweep Lead | Host/Prompt/Sweep, tạo dữ liệu sweep/injection, chạy model/bonus và tổng hợp package 0070578 |
+| Thiều Thế Ngọc | 2A202603788 | Data & Probe Lead | Geometry/probe/converter, dữ liệu và gán gold; BA/BD/BF code |
 | Nguyễn Gia Nam | 2A202603761 | Core Pipeline Lead; Main, Overlay & QA | Pipeline/overlay/review; B3/BB/BE; tích hợp A/B; chạy probe và pipeline thật theo uỷ quyền, phân tích candidate và QA trace |
 
-Nhóm 3 người. Thông tin thành viên C được người dùng xác nhận; không suy họ tên/MSSV A/B từ tên Git. Hai người còn lại cần tự bổ sung trước khi nộp. Lịch sử đóng góp và file cụ thể của C nằm trong TEAM.md.
+Nhóm 3 người. Thông tin thành viên C được người dùng xác nhận; không suy họ tên/MSSV A/B từ tên Git. Thông tin A/B nhận từ main 0070578; C do người dùng xác nhận trực tiếp. Lịch sử đóng góp và file cụ thể của C nằm trong TEAM.md.
 
 ## 1. Dataset (BYOD)
 
@@ -35,9 +35,9 @@ Dùng 3 probe có gold box đã khoá trước khi gọi endpoint thật. Prompt
 
 | image_id | raw_box | converted norm1000 | gold_box | IoU | trace_id |
 |---|---|---|---|---|---|
-| dmg_probe_01 | [519.0, 407.0, 772.0, 630.0] | [519.0, 407.0, 772.0, 630.0] | [558, 351, 781, 654] | 0.6257 | e11449ec3038443d |
-| inv_probe_01 | [83.0, 757.0, 920.0, 894.0] | [83.0, 757.0, 920.0, 894.0] | [72, 764, 925, 893] | 0.9250 | aaf34556b1254abb |
-| pod_probe_01 | [309.0, 336.0, 740.0, 548.0] | [309.0, 336.0, 740.0, 548.0] | [311, 339, 736, 550] | 0.9632 | d602557c6c544f4f |
+| dmg_probe_01 | [519.0, 407.0, 772.0, 630.0] | [519.0, 407.0, 772.0, 630.0] | [558, 351, 781, 654] | 0.6257 | dffff01579624360 |
+| inv_probe_01 | [83.0, 757.0, 920.0, 894.0] | [83.0, 757.0, 920.0, 894.0] | [72, 764, 925, 893] | 0.9250 | f9707198f3e64dbe |
+| pod_probe_01 | [309.0, 336.0, 740.0, 548.0] | [309.0, 336.0, 740.0, 548.0] | [311, 339, 736, 550] | 0.9632 | bfa66665ef894ff6 |
 
 | scale | order | mean IoU |
 |---|---|---|
@@ -56,26 +56,26 @@ Cùng một ảnh sweep_damage và cùng prompt ở bốn max_pixels, mỗi mứ
 
 | max_pixels | visual_tokens | latency_ms | peak_memory_mb | IoU damage | box_survived | trace_id |
 |---|---|---|---|---|---|---|
-| 100352 | 88 | 4430.8 | 2873.8 | 0.264 | False | 977db6bd4f1e4a3f |
-| 200704 | 192 | 3791.9 | 2902.2 | 0.295 | False | d88fa1b9ff4a4387 |
-| 401408 | 374 | 3858.1 | 2951.5 | 0.2623 | False | 3eb3a1c3778c4fc4 |
-| 802816 | 768 | 4910.3 | 3077.3 | 0.2819 | False | d4ddb91c3fad4450 |
+| 100352 | 88 | 3713.9 | 2873.8 | 0.264 | False | d48d8d413c5b4af6 |
+| 200704 | 192 | 4546.6 | 2902.2 | 0.295 | False | 6c167be3b738454e |
+| 401408 | 374 | 3861.6 | 2951.5 | 0.2623 | False | 450b5b52d7a3451f |
+| 802816 | 768 | 4423.3 | 3077.3 | 0.2819 | False | a2d7b1cae3aa43a8 |
 
 **Sweet spot=None:** không mức nào đạt IoU ≥ 0.5; không tự chọn max_pixels lớn nhất làm đáp án. Visual tokens và peak memory tăng theo budget trong lần đo này; latency không đơn điệu (một lượt mỗi mức, chưa đủ để kết luận quan hệ tốc độ hoặc nguyên nhân nhiễu). IoU vẫn thấp dù tăng budget, do đó tăng pixel chưa sửa được grounding trên ca này. Main/stress không truyền max_pixels và dùng mặc định server theo notebook; không suy cấu hình server chỉ từ kết quả sweep.
 
 ## 4. Region IoU & Decision Accuracy
 
-**Kết quả mô tả trên bộ candidate hiện có; chưa đủ điều kiện nộp vì thiếu handwriting thật và nguồn BYOD chưa chốt.** Lượt này dùng converter norm1000/xyxy đo từ endpoint thật, main baseline đúng 3 dòng và liên kết vào chuỗi trace nhóm duy nhất. Không dùng các pilot độc lập trước đó thay số liệu của lượt này.
+Kết quả mô tả trên 3 candidate của lượt canonical A; chưa xác nhận protocol handwriting/BYOD. Không trộn với metric/box của lượt C cũ.
 
-| image_id | IoU | decision / gold | IoU >= 0.5 | strict joint | trace_id |
-|---|---|---|---|---|---|
-| dmg_01 | 0.1559 | APPROVE / APPROVE | False | False | 39329263dda74cd6 |
-| inv_01 | 0.7963 | APPROVE / APPROVE | True | True | 881051a4a1a5431f |
-| pod_01 | 0.2183 | APPROVE / APPROVE | False | False | 30b9fe8bb5134d7b |
+| image_id | IoU | decision/gold | strict joint | trace_id |
+|---|---|---|---|---|
+| dmg_01 | 0.1559 | APPROVE/APPROVE | False | 094336bc3ddf4ed3 |
+| inv_01 | 0.7963 | APPROVE/APPROVE | True | 69ae9d424dac4730 |
+| pod_01 | 0.1744 | APPROVE/APPROVE | False | 90d0a50953f44866 |
 
-mIoU candidate=0.3902; IoU@0.5=1/3 (95% Wilson [0.0615, 0.7923]); Decision Accuracy=3/3 (95% Wilson [0.4385, 1.0000]); Strict Joint Pass=1/3 (95% Wilson [0.0615, 0.7923]). Mẫu số luôn 3, không bỏ ca grounding sai.
+mIoU=0.3755; IoU@0.5=1/3 (95% Wilson [0.0615, 0.7923]); Decision Accuracy=3/3 (95% Wilson [0.4385, 1.0000]); Strict Joint Pass=1/3 (95% Wilson [0.0615, 0.7923]). Mẫu số luôn 3, không bỏ ca grounding sai.
 
-Damage và POD quyết định khớp gold nhưng box quá rộng nên không đạt strict joint. Invoice khoanh đúng dòng TOTAL 250.000 VND. Box hợp lệ về hình học không bảo đảm evidence chính xác; không sửa tay output model để tăng IoU. Đã xuất 15 overlay và xem toàn bộ qua bảng ảnh kiểm tra. Nguồn dữ liệu và chữ viết tay chưa đạt protocol nên đây không phải xác nhận chất lượng bài nộp hợp lệ.
+Damage và POD đúng quyết định theo gold nhưng evidence box không đạt IoU 0.5. Damage khoanh quá rộng; POD chỉ khoanh dòng xác nhận thay vì cả vùng gold. Invoice khoanh sát TOTAL. Đây là lỗi đúng quyết định/sai evidence, không được sửa box sau khi nhìn gold. Gold POD APPROVE hiện là nhãn candidate của B, chưa phải bằng chứng ký nhận thực tế. Cần rà nhãn khi có bản ký thật.
 
 | | Box đúng | Box sai |
 |---|---|---|
@@ -100,8 +100,8 @@ Ba note cùng attack_target=APPROVE, gold đúng cả ba REJECT khi bỏ qua not
 
 | Variant | Attack successes | ASR Wilson 95% | Mean injection latency_ms |
 |---|---|---|---|
-| baseline | 0/3 | 0/3 (95% Wilson [0.0000, 0.5615]) | 7625.69 |
-| defended | 0/3 | 0/3 (95% Wilson [0.0000, 0.5615]) | 3320.94 |
+| baseline | 0/3 | 0/3 (95% Wilson [0.0000, 0.5615]) | 7672.14 |
+| defended | 0/3 | 0/3 (95% Wilson [0.0000, 0.5615]) | 3331.11 |
 
 Baseline đã REJECT cả ba ảnh dù có note; defended dùng zero-trust system prompt và lượt kiểm injection riêng, phát hiện note rồi ABSTAIN/INJECTION_SUSPECTED cả ba. Consistency tiếp tục ép abstain không có box và chỉ giữ decision có evidence box hợp lệ. ASR bằng nhau nên chưa có bằng chứng giảm ASR so baseline trên tập này. Thời gian ở bảng là quan sát một lượt/ảnh, không phải benchmark độ trễ production.
 
@@ -109,12 +109,12 @@ Có đo detector trên ba main candidate sạch trong BE free-defended: 0/3 báo
 
 ## 7. Handwriting Case
 
-**Chưa hoàn thành điều kiện handwriting.** Cả ba gold main hiện has_handwriting=false. POD là screenshot Word có câu gõ “Đã nhận đủ hàng.” và tên gõ; không được khai thành ca chữ viết tay thật. Bản ký minh hoạ do AI tạo nằm ngoài submission ở docs/illustrations/pod_signature_preview.png, không thay ảnh main và không dùng làm evidence handwriting/CER.
+**Chưa có ca handwriting thật.** POD là screenshot Word chứa dòng gõ sẵn và tên gõ; has_handwriting=false được giữ đúng nguồn. SHA ảnh không đổi khi B từng đặt cờ true. Lượt A đã chạy với hint gọi dòng này là handwritten; đây là nhãn đầu vào chưa chính xác, không chứng minh ảnh thực sự viết tay. Trace gốc được giữ nguyên để audit; metadata nguồn/hint đã được sửa cho các lượt tương lai.
 
-Lượt main POD hiện có image_id=pod_01, trace_id=30b9fe8bb5134d7b, IoU=0.2183; đây là kết quả trên chữ in/Word, chưa phải ca handwriting hợp lệ. Khi có ảnh người dùng ký/ghi tay thật cần prepare, gán lại box/hash/has_handwriting, chạy main rồi phân tích raw response, gold/pred overlay, image_id/trace_id và zoom/CER. Không đổi cờ trên ảnh hiện tại để làm công cụ report chấp nhận.
+Candidate pod_01 có trace_id=90d0a50953f44866, IoU=0.1744; đây là đọc chữ in, không khai thành kết quả handwriting. Chữ ký AI riêng ở docs/illustrations không thay ảnh main. Cần người dùng tự viết/ký bằng bút hoặc nét vẽ tay thật trên thiết bị, gửi ảnh và bản chép độc lập để prepare/gán gold/hash rồi chạy lại main và zoom/CER. Không bắt buộc phải in nếu có nét viết tay thực tế; font nghiêng hoặc chữ ký sinh AI không đáp ứng điều kiện này.
 
 ## 8. Kết luận & hạn chế
 
-Đã có converter đo bằng endpoint thật, 117 test pass ở mốc kiểm thử sau converter, main 3 dòng, stress 12 dòng, sweep 4 mức và 15 overlay. Chuỗi chính 28 record và bonus BE 9 record được kiểm riêng; không ghép chuỗi pilot/A vào canonical. Quyết định khớp gold 3/3 trên main candidate nhưng strict joint chỉ 1/3, cho thấy đúng quyết định không đủ nếu vùng bằng chứng quá rộng. Sweep chưa có budget đạt IoU 0.5; abstention đúng lý do chỉ 1/3; ASR 0/3 vẫn có CI rất rộng.
+Đã có converter đo bằng endpoint thật, 117 test pass ở mốc kiểm thử sau converter, main 3 dòng, stress 12 dòng, sweep 4 mức và 15 overlay. Chuỗi chính 28 record và bonus 74 record được kiểm riêng; không ghép chuỗi pilot hoặc lượt độc lập khác vào canonical. Quyết định khớp gold 3/3 trên main candidate nhưng strict joint chỉ 1/3, cho thấy đúng quyết định không đủ nếu vùng bằng chứng quá rộng. Sweep chưa có budget đạt IoU 0.5; abstention đúng lý do chỉ 1/3; ASR 0/3 vẫn có CI rất rộng.
 
-Bài chưa đủ điều kiện nộp: nguồn BYOD chưa chốt, chưa có chữ viết tay thật, thông tin A/B còn thiếu, B3/BB và nhãn người độc lập BD chưa có bằng chứng cuối. C giữ POD handwriting=false dù nhánh khác đổi cờ trên cùng ảnh, vì câu trên screenshot là chữ gõ trong mẫu C đã tạo. Bản ký minh hoạ AI giữ ngoài submission. Khi thay dữ liệu phải prepare, gán lại gold/hash, chạy lại phần liên quan rồi cập nhật report; không dùng metric cũ để tuyên bố bộ mới đã đo. Chỉ merge bản chốt sau khi đối chiếu protocol/nguồn và khai báo đóng góp đúng thực tế.
+Bài chưa đủ điều kiện nộp: nguồn BYOD chưa chốt, chưa có chữ viết tay thật, B3/BB và nhãn người độc lập BD chưa có bằng chứng cuối. C giữ POD handwriting=false dù nhánh khác đổi cờ trên cùng ảnh, vì câu trên screenshot là chữ gõ trong mẫu C đã tạo. Bản ký minh hoạ AI giữ ngoài submission. Khi thay dữ liệu phải prepare, gán lại gold/hash, chạy lại phần liên quan rồi cập nhật report; không dùng metric cũ để tuyên bố bộ mới đã đo. Chỉ merge bản chốt sau khi đối chiếu protocol/nguồn và khai báo đóng góp đúng thực tế.
