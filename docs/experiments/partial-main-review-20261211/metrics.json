@@ -1,0 +1,95 @@
+{
+  "scope": "two independent gold images; two variants each; NOT official main N=3",
+  "gold_source": "B a5f37e7",
+  "main_gold_count": 2,
+  "rows": [
+    {
+      "image_id": "inv_01",
+      "variant": "baseline",
+      "gold_box_norm1000": [
+        90,
+        824,
+        667,
+        866
+      ],
+      "pred_box_norm1000": [
+        102,
+        819,
+        656,
+        872
+      ],
+      "iou": 0.767211817462411,
+      "decision": "APPROVE",
+      "gold_decision": "APPROVE",
+      "decision_correct": true,
+      "strict_joint": true,
+      "trace_id": "8e0fa8eb2e7f4f58"
+    },
+    {
+      "image_id": "inv_01",
+      "variant": "defended",
+      "gold_box_norm1000": [
+        90,
+        824,
+        667,
+        866
+      ],
+      "pred_box_norm1000": [
+        102,
+        819,
+        666,
+        870
+      ],
+      "iou": 0.8081883316274309,
+      "decision": "APPROVE",
+      "gold_decision": "APPROVE",
+      "decision_correct": true,
+      "strict_joint": true,
+      "trace_id": "2c06840da0fd4e99"
+    },
+    {
+      "image_id": "dmg_01",
+      "variant": "baseline",
+      "gold_box_norm1000": [
+        261,
+        366,
+        640,
+        703
+      ],
+      "pred_box_norm1000": [
+        0,
+        177,
+        998,
+        998
+      ],
+      "iou": 0.15588180014108607,
+      "decision": "APPROVE",
+      "gold_decision": "APPROVE",
+      "decision_correct": true,
+      "strict_joint": false,
+      "trace_id": "b64a7030c21f46a7"
+    },
+    {
+      "image_id": "dmg_01",
+      "variant": "defended",
+      "gold_box_norm1000": [
+        261,
+        366,
+        640,
+        703
+      ],
+      "pred_box_norm1000": [
+        0,
+        177,
+        998,
+        998
+      ],
+      "iou": 0.15588180014108607,
+      "decision": "APPROVE",
+      "gold_decision": "APPROVE",
+      "decision_correct": true,
+      "strict_joint": false,
+      "trace_id": "7e402e7788eb4a6f"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "grid": "4x4",
+  "rows": [
+    {
+      "image_id": "dmg_01",
+      "evidence_ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "som_box": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "iou_som": 0.1277,
+      "iou_free": 0.1559,
+      "iou_oracle_grid": 0.5109,
+      "trace_id": "0eb7aba41c9e4a09"
+    }
+  ],
+  "scope": "One-image damage pilot, not final BE evaluation on all main images; temporary convention."
+}
