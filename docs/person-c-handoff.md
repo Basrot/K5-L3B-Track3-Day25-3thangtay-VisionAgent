@@ -4,6 +4,8 @@
 
 Đã triển khai code pipeline, overlay và bonus B3/BB/BE; bổ sung công cụ review main/handwriting offline. Chưa có kết quả thực nghiệm endpoint thật: Người A đang dựng/chạy runner, repo hiện chưa có ảnh/gold/prediction/trace thật. Không ghi số demo/mock thành kết quả nộp.
 
+Rà lại sau khi đổi tên nhánh: phần C vẫn còn việc chủ động chuẩn bị **3 ảnh main thật và bản chép handwriting** (không cần chờ A/B). Sau đó gửi B gán gold/bonus annotation. Phần phải chờ là geometry/converter từ B và lượt chạy/trace từ A; khi nhận đủ cần xem overlay, hoàn thiện report mục 4/7, phân tích bonus và gán nhãn người độc lập cho BD. Chưa coi phần thực nghiệm C hoàn tất chỉ vì code/test riêng đã xong.
+
 | Phần | File/hàm | Trạng thái |
 |---|---|---|
 | Nhất quán quyết định/evidence | src/lab25/pipeline.py — enforce_consistency | Code và unit test xong; cần box_errors của B để tích hợp |
@@ -20,7 +22,7 @@ Không sửa các phần TODO của A/B, không thay file PROVIDED, không đổ
 
 ## Người A nhận code và chạy gì
 
-Nhánh triển khai: `codex/day25-nam-core`. Nhận commit của nhánh này vào checkout tích hợp theo quy trình Git nhóm; giữ trace trên duy nhất máy runner. Không copy đè toàn bộ `bonus.py` lên bản đã có thay đổi của A/B: merge theo hàm B3/BB/BE.
+Nhánh triển khai: `feature/vision-evidence-pipeline`. Nhận commit của nhánh này vào checkout tích hợp theo quy trình Git nhóm; giữ trace trên duy nhất máy runner. Không copy đè toàn bộ `bonus.py` lên bản đã có thay đổi của A/B: merge theo hàm B3/BB/BE.
 
 Sau khi B bàn giao geometry/probe/converter, chạy lại test public. Nếu đang chờ B, các test riêng C dùng validator double tại ranh giới phụ thuộc; đây là kiểm tra logic C, không phải bằng chứng geometry đã hoạt động.
 

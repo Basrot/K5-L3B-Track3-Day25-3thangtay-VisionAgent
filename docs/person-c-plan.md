@@ -2,7 +2,7 @@
 
 Spec: `PHAN_CONG_DAY25.md` mục 5/7, docstring các hàm TODO và test public của đề.
 
-Triển khai trực tiếp trong phiên này trên nhánh `codex/day25-nam-core`. Chỉ thay phần C; không viết thay geometry/probe/converter/prompt/sweep của A/B. Không gọi endpoint hoặc ghi trace nhóm. Workspace hiện sạch trước khi chuyển nhánh; dùng checkout hiện tại để Người A có thể nhận các commit nhỏ.
+Triển khai trực tiếp trong phiên này trên nhánh `feature/vision-evidence-pipeline`. Chỉ thay phần C; không viết thay geometry/probe/converter/prompt/sweep của A/B. Không gọi endpoint hoặc ghi trace nhóm. Workspace hiện sạch trước khi chuyển nhánh; dùng checkout hiện tại để Người A có thể nhận các commit nhỏ.
 
 ## Công việc và nghiệm thu
 
