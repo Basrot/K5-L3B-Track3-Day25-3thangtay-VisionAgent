@@ -216,16 +216,22 @@ def risk_coverage(rows: list[dict]) -> dict:
 def parse_amount(text) -> float | None:
     """'250,000' / '250.000 VND' / '1,250.50' -> số. Dấu cuối cùng theo sau đúng 3 chữ số = phân cách nghìn."""
     if isinstance(text, (int, float)) and not isinstance(text, bool):
-        return float(text)
+        try:
+            return float(text)
+        except (ValueError, OverflowError):
+            return None
     if not isinstance(text, str):
         return None
     t = re.sub(r"[^\d.,]", "", text)
     if not t:
         return None
     m = re.search(r"[.,](\d+)$", t)
-    if m and len(m.group(1)) != 3:  # phần thập phân
-        return float(re.sub(r"[.,]", "", t[:m.start()]) + "." + m.group(1))
-    return float(re.sub(r"[.,]", "", t))
+    try:
+        if m and len(m.group(1)) != 3:  # phần thập phân
+            return float(re.sub(r"[.,]", "", t[:m.start()]) + "." + m.group(1))
+        return float(re.sub(r"[.,]", "", t))
+    except (ValueError, OverflowError):
+        return None
 
 
 def invoice_arithmetic_check(fields: dict, tolerance: float = 0.005) -> dict:
@@ -238,8 +244,31 @@ def invoice_arithmetic_check(fields: dict, tolerance: float = 0.005) -> dict:
       consistent = |delta| <= tolerance * max(total, 1),
       verdict = "CONSISTENT" | "TAMPER_SUSPECTED" | "UNREADABLE" (khi thiếu items_sum hoặc total).
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: invoice_arithmetic_check")
+    if not isinstance(fields, dict):
+        fields = {}
+    items = fields.get("line_items")
+    amounts = []
+    if isinstance(items, (list, tuple)):
+        for item in items:
+            if isinstance(item, dict):
+                amount = parse_amount(item.get("amount"))
+                if amount is not None and math.isfinite(amount):
+                    amounts.append(amount)
+
+    items_sum = sum(amounts) if amounts else None
+    total = parse_amount(fields.get("total"))
+    if total is not None and not math.isfinite(total):
+        total = None
+    if items_sum is None or total is None:
+        delta = None
+        consistent = None
+        verdict = "UNREADABLE"
+    else:
+        delta = total - items_sum
+        consistent = abs(delta) <= tolerance * max(total, 1)
+        verdict = "CONSISTENT" if consistent else "TAMPER_SUSPECTED"
+    return {"items_sum": items_sum, "total": total, "delta": delta,
+            "consistent": consistent, "verdict": verdict}
 
 
 # ================================================================ BB — Vietnamese diacritics
@@ -314,8 +343,24 @@ def cohen_kappa(a: list, b: list) -> float | None:
     κ = (p_o - p_e) / (1 - p_e); p_o = tỉ lệ trùng, p_e = Σ_c P_a(c)·P_b(c).
     Độ dài khác nhau -> ValueError. Rỗng -> None. p_e == 1 -> 1.0 nếu p_o == 1, ngược lại 0.0.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: cohen_kappa")
+    if len(a) != len(b):
+        raise ValueError("label lists must have the same length")
+    if not a:
+        return None
+
+    categories = []
+    for label in (*a, *b):
+        if not any(label == existing for existing in categories):
+            categories.append(label)
+    observed = sum(left == right for left, right in zip(a, b)) / len(a)
+    expected = sum(
+        (sum(label == category for label in a) / len(a))
+        * (sum(label == category for label in b) / len(b))
+        for category in categories
+    )
+    if expected == 1.0:
+        return 1.0 if observed == 1.0 else 0.0
+    return (observed - expected) / (1.0 - expected)
 
 
 # ================================================================ BE — Set-of-Mark
@@ -391,8 +436,26 @@ def laplacian_variance(image: Image.Image) -> float:
     - PIL giữ nguyên pixel viền khi lọc -> cắt bỏ viền 1 px trước khi tính (ảnh < 3x3 trả 0.0);
     - trả về phương sai (population variance) của ảnh đã lọc, làm tròn 2 chữ số. Ảnh càng mờ -> càng nhỏ.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: laplacian_variance")
+    gray = image.convert("L")
+    width, height = gray.size
+    if width < 3 or height < 3:
+        return 0.0
+    longest = max(width, height)
+    if longest > 1024:
+        scale = 1024.0 / longest
+        size = (max(1, round(width * scale)), max(1, round(height * scale)))
+        resampling = getattr(Image, "Resampling", Image).LANCZOS
+        gray = gray.resize(size, resampling)
+    if gray.width < 3 or gray.height < 3:
+        return 0.0
+
+    kernel = ImageFilter.Kernel(
+        (3, 3), (0, 1, 0, 1, -4, 1, 0, 1, 0), scale=8, offset=128
+    )
+    filtered = gray.filter(kernel)
+    interior = filtered.crop((1, 1, filtered.width - 1, filtered.height - 1))
+    variance = ImageStat.Stat(interior).var[0] * 64.0
+    return round(variance, 2)
 
 
 def blur_gate_table(rows: list[dict], thresholds) -> list[dict]:
