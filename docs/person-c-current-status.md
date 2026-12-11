@@ -1,5 +1,7 @@
 # Phần C — rà soát sau khi chạy damage mới, 11/12/2026
 
+**Rà soát hoàn thiện mới nhất:** [submission-readiness.md](submission-readiness.md). Đã tích hợp lịch sử A/main, lưu hai trace độc lập riêng, điền Nguyễn Gia Nam/2A202603761 cho C và điền nốt các mục report có số liệu. Vẫn thiếu handwriting thật/nguồn hợp lệ/thông tin A-B; không nhận cờ handwriting=true trên cùng screenshot chữ gõ.
+
 **Trạng thái sau khi người dùng giao C trực tiếp chạy probe:** [real-probe-candidate-run.md](real-probe-candidate-run.md). Đã nhận B dccbf91 (13 gold candidate), đo/chốt converter norm1000/xyxy bằng API thật, 117 test pass; chạy main 3/stress 12/sweep 4, 15 overlay và BE 3 ảnh. Report/review chuẩn vẫn chặn thiếu handwriting. Các dòng chờ converter/thiếu gold POD bên dưới là lịch sử trước lượt mới này.
 
 Phần code C đã triển khai và có kiểm thử. **Phần thực nghiệm/báo cáo C chưa hoàn tất.** Tài liệu này là trạng thái hiện tại, thay cho các snapshot ban đầu trong handoff/integration-status.
