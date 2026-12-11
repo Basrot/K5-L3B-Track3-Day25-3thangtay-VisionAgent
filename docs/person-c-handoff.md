@@ -1,5 +1,7 @@
 # Bàn giao Người C — Day 25 Vision Agent
 
+**Trạng thái mới nhất:** [person-c-current-status.md](person-c-current-status.md), gồm tích hợp A/B, kết quả thật của ba candidate, review invoice theo gold B và BE pilot. Nội dung bên dưới là hồ sơ bàn giao ban đầu trước các lượt chạy thật; các trạng thái chờ A/B/code trong snapshot này đã được cập nhật ở liên kết trên.
+
 ## Trạng thái
 
 Đã triển khai code pipeline, overlay và bonus B3/BB/BE; bổ sung công cụ review main/handwriting offline. Chưa có kết quả thực nghiệm endpoint thật: Người A đang dựng/chạy runner, repo hiện chưa có ảnh/gold/prediction/trace thật. Không ghi số demo/mock thành kết quả nộp.

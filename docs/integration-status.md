@@ -1,5 +1,7 @@
 # Tích hợp A/B với phần C
 
+**Cập nhật mới nhất:** [person-c-current-status.md](person-c-current-status.md). Đã nhận B be3c0d3 và A 052d2c9: 114 passed, 2 failed, 1 error; bốn hàm bonus A đã có. Phần dưới giữ snapshot tích hợp trước đó, không phải danh sách chờ hiện tại.
+
 ## Code nhận từ GitHub
 
 Đã fetch và merge vào `feature/vision-evidence-pipeline`:

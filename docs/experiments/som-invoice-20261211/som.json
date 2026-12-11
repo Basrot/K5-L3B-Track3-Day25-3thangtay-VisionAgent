@@ -1,0 +1,22 @@
+{
+  "grid": "4x4",
+  "rows": [
+    {
+      "image_id": "inv_01",
+      "evidence_ids": [
+        15
+      ],
+      "som_box": [
+        500,
+        750,
+        750,
+        1000
+      ],
+      "iou_som": 0.088,
+      "iou_free": 0.7999,
+      "iou_oracle_grid": 0.1377,
+      "trace_id": "7bbd653d8dd0487e"
+    }
+  ],
+  "scope": "One-image invoice pilot, not final BE evaluation on all main images; temporary convention."
+}
