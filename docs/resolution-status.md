@@ -1,5 +1,7 @@
 # Kết quả giải quyết các điểm còn thiếu
 
+**Cập nhật 11/12/2026 sau POD mới:** đã nhận screenshot có chữ ký người dùng tự vẽ bằng Draw; lưu bản gốc riêng để B duyệt/gán lại gold. Bản thêm câu bằng AI chỉ dùng smoke test. Chạy lại pipeline với bộ candidate mới bị chặn vì API hiện trả `404 ERR_NGROK_3200` (ngrok offline), chưa có metric mới. Test lại đủ 117 pass, hash/kích thước ảnh và chuỗi 28/74 record vẫn khớp. Xem [lượt thử POD và checklist C mới nhất](experiments/pod-ai-acknowledgment-20261211/README.md). Các mô tả thiếu handwriting bên dưới nói về **ảnh canonical cũ**, không phủ nhận chữ ký thật ở candidate vừa nhận.
+
 ## Đã giải quyết
 
 1. Đồng bộ main 0070578 vào feature và giải quyết toàn bộ conflict. Chọn nguyên bộ A làm canonical (submission 28 trace, bonus 74 trace); lưu nguyên bộ C cũ riêng ở docs/experiments/c-run-before-main-sync. Không ghép record giữa hai chuỗi.
