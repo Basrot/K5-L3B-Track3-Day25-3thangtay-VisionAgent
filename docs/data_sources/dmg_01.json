@@ -1,0 +1,24 @@
+{
+  "image_id": "dmg_01",
+  "category": "damage",
+  "file": "submission/images/main/dmg_01.jpg",
+  "source_page": "https://pxhere.com/en/photo/647769",
+  "license_declared_by_source": "CC0 / Public Domain",
+  "license_reference": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "author": "Not credited on the PxHere image page",
+  "source_type": "external real photograph; NOT photographed by the group",
+  "original_size": [
+    5472,
+    3648
+  ],
+  "width": 2048,
+  "height": 1365,
+  "original_sha256": "81aea6e62a8050da263cb45858066adb5a51ea4a18342cee959aa6a916d58c57",
+  "sha256": "4bd28d869227f2f0123e974e2f4ab8e0a154b175f6cab9e4376efbc8f425427d",
+  "preparation": "fixed (exif-stripped resized)",
+  "has_handwriting": false,
+  "claim_text": "Customer reports that the phone has a cracked or broken front glass.",
+  "evidence_hint": "the visibly cracked and chipped front glass around the top camera and earpiece",
+  "submission_status": "Main candidate only; source does not establish group-created BYOD eligibility. Do not claim self-photographed.",
+  "gold_status": "Pending independent annotation by B; no gold decision or gold box assigned"
+}
