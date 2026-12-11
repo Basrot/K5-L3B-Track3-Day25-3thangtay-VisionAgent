@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 from .constants import EVIDENCE_HINTS
@@ -21,8 +22,36 @@ def convert_with(raw_box, img_w: int, img_h: int, scale: str, order: str) -> lis
     order: "xyxy" ([x1,y1,x2,y2]) | "yxyx" ([y1,x1,y2,x2])
     Kết quả: sắp xếp lại để min < max, clip vào [0, 1000], làm tròn 1 chữ số thập phân.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: convert_with")
+    if scale not in SCALES:
+        raise ValueError(f"unsupported box scale: {scale!r}")
+    if order not in ORDERS:
+        raise ValueError(f"unsupported box order: {order!r}")
+    if isinstance(img_w, bool) or isinstance(img_h, bool) or img_w <= 0 or img_h <= 0:
+        raise ValueError("image width and height must be positive")
+    try:
+        if raw_box is None or len(raw_box) != 4 or any(isinstance(v, bool) for v in raw_box):
+            raise ValueError("raw_box must contain exactly four numbers")
+        values = [float(v) for v in raw_box]
+    except (TypeError, OverflowError) as exc:
+        raise ValueError("raw_box must contain exactly four numbers") from exc
+    if not all(math.isfinite(v) for v in values):
+        raise ValueError("raw_box coordinates must be finite")
+
+    if order == "yxyx":
+        y1, x1, y2, x2 = values
+    else:
+        x1, y1, x2, y2 = values
+
+    if scale == "relative01":
+        x1, x2 = x1 * 1000.0, x2 * 1000.0
+        y1, y2 = y1 * 1000.0, y2 * 1000.0
+    elif scale == "absolute_pixels":
+        x1, x2 = x1 / img_w * 1000.0, x2 / img_w * 1000.0
+        y1, y2 = y1 / img_h * 1000.0, y2 / img_h * 1000.0
+
+    xmin, xmax = sorted((x1, x2))
+    ymin, ymax = sorted((y1, y2))
+    return [round(min(1000.0, max(0.0, v)), 1) for v in (xmin, ymin, xmax, ymax)]
 
 
 def infer_convention(samples: list[dict]) -> dict:
@@ -33,8 +62,31 @@ def infer_convention(samples: list[dict]) -> dict:
     Trả về: {"inferred_scale", "inferred_order", "mean_iou", "hypotheses": [{scale, order, mean_iou}, ...]}
     Tie-break: ưu tiên thứ tự trong SCALES rồi ORDERS (norm1000/xyxy trước).
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: infer_convention")
+    hypotheses = []
+    for scale in SCALES:
+        for order in ORDERS:
+            scores = []
+            for sample in samples:
+                raw_box = sample.get("raw_box")
+                if raw_box is None:
+                    continue
+                try:
+                    converted = convert_with(raw_box, sample["img_w"], sample["img_h"], scale, order)
+                except (TypeError, ValueError, OverflowError):
+                    # A malformed model box is equivalent to a missing box for this probe.
+                    continue
+                scores.append(iou(converted, sample.get("gold_box_norm1000")))
+            mean_iou = sum(scores) / len(scores) if scores else 0.0
+            hypotheses.append({"scale": scale, "order": order, "mean_iou": mean_iou})
+
+    # Iteration order is the documented tie-break: SCALES first, then ORDERS.
+    best = max(hypotheses, key=lambda hypothesis: hypothesis["mean_iou"])
+    return {
+        "inferred_scale": best["scale"],
+        "inferred_order": best["order"],
+        "mean_iou": best["mean_iou"],
+        "hypotheses": hypotheses,
+    }
 
 
 def run_probe(client, submission: str | Path, converter) -> dict:
@@ -49,8 +101,23 @@ def run_probe(client, submission: str | Path, converter) -> dict:
         res = client.chat(PROBE_SYSTEM_PROMPT, PROBE_USER_PROMPT.format(evidence=evidence),
                           image_path=path, stage="probe", image_id=g["image_id"])
         w, h = res.get("processed_image_wh") or (w, h)
+        try:
+            raw_box = extract_raw_box(res["text"])
+        except (TypeError, ValueError, OverflowError):
+            raw_box = None
+        if raw_box is not None:
+            try:
+                usable_raw_box = (
+                    len(raw_box) == 4
+                    and all(not isinstance(value, bool) and math.isfinite(float(value))
+                            for value in raw_box)
+                )
+            except (TypeError, ValueError, OverflowError):
+                usable_raw_box = False
+            if not usable_raw_box:
+                raw_box = None
         samples.append({"image_id": g["image_id"], "category": g["category"], "trace_id": res["trace_id"],
-                        "raw_response": res["text"], "raw_box": extract_raw_box(res["text"]),
+                        "raw_response": res["text"], "raw_box": raw_box,
                         "gold_box_norm1000": g["gold_box_norm1000"], "img_w": w, "img_h": h})
     try:
         conv = infer_convention(samples)
