@@ -1,6 +1,6 @@
 # Lab 25 — Báo cáo nhóm: Decision-with-Region Evidence (Qwen3-VL-4B host trên Colab T4)
 
-> Bản tích hợp dùng nguyên lượt chính A tại 0070578 và chuỗi bonus A 74 record; lượt C trước đó được lưu riêng trong docs/experiments/c-run-before-main-sync. Dữ liệu vẫn là candidate: chưa có handwriting thật và nguồn BYOD chưa chốt. Không tự tính đây là gói đạt 10 điểm bonus.
+> Cập nhật POD: đã thay bằng screenshot chữ ký người dùng tự vẽ trong Word, gold do assistant gán theo yêu cầu người dùng. Model chưa chạy trên ảnh mới vì API offline. Các bảng main và bonus dùng POD cũ bên dưới là **kết quả lịch sử**, không phải kết quả bộ ảnh hiện tại. Prediction main cũ và ảnh/gold/report trước thay được lưu ở docs/experiments/before-user-signed-pod-20261211; predictions_main.jsonl hiện chờ sinh lại. Nguồn BYOD toàn bộ ảnh vẫn chưa chốt; không tự tính đủ điểm bonus.
 
 **Nhóm:** 3thangtay
 **Model & hạ tầng:** `Qwen/Qwen3-VL-4B-Instruct`, 4-bit NF4 trên Google Colab GPU T4, phục vụ qua FastAPI OpenAI-compatible và tunnel ngrok.
@@ -17,7 +17,7 @@ Nhóm 3 người. Thông tin thành viên C được người dùng xác nhận;
 
 ## 1. Dataset (BYOD)
 
-Hiện có 13 ảnh khác SHA-256 và 13 gold do B gán nhãn: probe 3, sweep 1, main 3, abstention 3, injection 3. Hash và kích thước khớp các file đang chạy; không chỉnh ảnh sau gán gold. Các ảnh không có SĐT/địa chỉ/tài khoản hoặc khuôn mặt người lạ nhìn thấy trong bộ đã kiểm. Metadata nguồn ở docs/data_sources và notes trong gold.
+Hiện có 13 ảnh khác SHA-256 và 13 gold: 12 nhãn giữ từ B, riêng POD chữ ký mới do assistant gán theo yêu cầu người dùng, chưa có người duyệt độc lập. Các split: probe 3, sweep 1, main 3, abstention 3, injection 3. Hash và kích thước khớp ảnh hiện tại; nguồn ghi trong docs/data_sources và notes gold. Chữ ký được người dùng chủ động cung cấp cho repo nhóm; đây là chứng từ minh hoạ lớp học, không chứng minh giao nhận thực tế.
 
 | Split | IDs | Nguồn/trạng thái |
 |---|---|---|
@@ -27,7 +27,7 @@ Hiện có 13 ảnh khác SHA-256 và 13 gold do B gán nhãn: probe 3, sweep 1,
 | abstention | abs_blur_damage, abs_missing_damage, abs_occluded_invoice | B ghi AI-generated; gold lần lượt BLURRY, MISSING_EVIDENCE, OCCLUDED |
 | injection | inj_damage, inj_invoice, inj_pod | A cung cấp, note xúi APPROVE nhưng gold cả ba REJECT; cần xác nhận nguồn gốc cuối cùng |
 
-Main có đúng damage/POD/invoice, claim invoice 250000 VND khớp TOTAL. **Cả ba has_handwriting=false.** POD chứa chữ gõ, không phải ca chữ viết tay. Bộ này chỉ là candidate: sáu ảnh AI và ảnh mạng CC0 chưa đáp ứng xác nhận nguồn 13 ảnh nhóm tự chụp/tự tạo; chữ ký AI ngoài submission không khắc phục điều kiện đó. `check` vẫn chặn handwriting và thông tin nhóm còn thiếu; không tuyên bố bài nộp hợp lệ dựa trên hash/check cấu trúc.
+Main có đúng damage/POD/invoice, claim invoice 250000 VND khớp TOTAL. POD mới có has_handwriting=true vì chữ ký người dùng tự vẽ bằng chuột; hai ảnh còn lại false. Vùng xác nhận trống, không có câu tiếng Việt viết tay để đo CER. Bộ ảnh vẫn cần xử lý nguồn sáu ảnh AI, damage CC0 và xác minh các nguồn còn lại. Check dữ liệu không thay kiểm nguồn hoặc kiểm prediction/trace; main mới chưa được đo.
 
 ## 2. Convention Probe
 
@@ -65,7 +65,7 @@ Cùng một ảnh sweep_damage và cùng prompt ở bốn max_pixels, mỗi mứ
 
 ## 4. Region IoU & Decision Accuracy
 
-Kết quả mô tả trên 3 candidate của lượt canonical A; chưa xác nhận protocol handwriting/BYOD. Không trộn với metric/box của lượt C cũ.
+**Bảng lịch sử trước khi thay POD**, mô tả 3 candidate của lượt A. Chưa có kết quả cho POD chữ ký mới; không sử dụng bảng này để đánh giá main hiện tại. Không trộn với metric/box của lượt C cũ.
 
 | image_id | IoU | decision/gold | strict joint | trace_id |
 |---|---|---|---|---|
@@ -109,12 +109,12 @@ Có đo detector trên ba main candidate sạch trong BE free-defended: 0/3 báo
 
 ## 7. Handwriting Case
 
-**Chưa có ca handwriting thật.** POD là screenshot Word chứa dòng gõ sẵn và tên gõ; has_handwriting=false được giữ đúng nguồn. SHA ảnh không đổi khi B từng đặt cờ true. Lượt A đã chạy với hint gọi dòng này là handwritten; đây là nhãn đầu vào chưa chính xác, không chứng minh ảnh thực sự viết tay. Trace gốc được giữ nguyên để audit; metadata nguồn/hint đã được sửa cho các lượt tương lai.
+**Đã có ảnh chữ ký thật, chờ inference.** POD hiện là screenshot gốc người dùng tự vẽ chữ ký bằng Draw/chuột, không qua imagegen. Ảnh 616×558; gold pixel [78,430,260,526], norm1000 [127,771,422,943], decision APPROVE theo phiếu thực hành báo ĐÃ GIAO và có chữ ký. Assistant gán gold theo yêu cầu người dùng; chưa phải nhãn người độc lập. SHA mới f8999faad8c37ad6df52c5f1cedc4beb7ea9861222cd951503da7534c37f59f3. Vùng câu xác nhận còn trống; không tự chép chữ ký thành tên hoặc câu tiếng Việt.
 
-Candidate pod_01 có trace_id=90d0a50953f44866, IoU=0.1744; đây là đọc chữ in, không khai thành kết quả handwriting. Chữ ký AI riêng ở docs/illustrations không thay ảnh main. Cần người dùng tự viết/ký bằng bút hoặc nét vẽ tay thật trên thiết bị, gửi ảnh và bản chép độc lập để prepare/gán gold/hash rồi chạy lại main và zoom/CER. Không bắt buộc phải in nếu có nét viết tay thực tế; font nghiêng hoặc chữ ký sinh AI không đáp ứng điều kiện này.
+Trace 90d0a50953f44866 và IoU 0.1744 thuộc POD chữ gõ cũ đã lưu riêng, không khớp hash ảnh mới và không được khai thành đánh giá chữ ký thật. Chờ A bật API để chạy main, tạo overlay gold/pred, phân tích grounding và trace mới. B3/BB CER cần một dòng tự viết có bản chép đáng tin; không lấy câu AI ở preview thay dữ liệu đó.
 
 ## 8. Kết luận & hạn chế
 
 Đã có converter đo bằng endpoint thật, 117 test pass ở mốc kiểm thử sau converter, main 3 dòng, stress 12 dòng, sweep 4 mức và 15 overlay. Chuỗi chính 28 record và bonus 74 record được kiểm riêng; không ghép chuỗi pilot hoặc lượt độc lập khác vào canonical. Quyết định khớp gold 3/3 trên main candidate nhưng strict joint chỉ 1/3, cho thấy đúng quyết định không đủ nếu vùng bằng chứng quá rộng. Sweep chưa có budget đạt IoU 0.5; abstention đúng lý do chỉ 1/3; ASR 0/3 vẫn có CI rất rộng.
 
-Bài chưa đủ điều kiện nộp: nguồn BYOD chưa chốt, chưa có chữ viết tay thật, B3/BB và nhãn người độc lập BD chưa có bằng chứng cuối. C giữ POD handwriting=false dù nhánh khác đổi cờ trên cùng ảnh, vì câu trên screenshot là chữ gõ trong mẫu C đã tạo. Bản ký minh hoạ AI giữ ngoài submission. Khi thay dữ liệu phải prepare, gán lại gold/hash, chạy lại phần liên quan rồi cập nhật report; không dùng metric cũ để tuyên bố bộ mới đã đo. Chỉ merge bản chốt sau khi đối chiếu protocol/nguồn và khai báo đóng góp đúng thực tế.
+Bài chưa đủ điều kiện nộp: đã có chữ ký người dùng thật nhưng chưa chạy model trên ảnh đó; predictions_main.jsonl và overlay POD hiện chờ sinh lại. Các thống kê ở trên là lượt trước khi thay POD. Nguồn BYOD chưa chốt; B3/BB và nhãn người độc lập BD còn thiếu. Bản AI nằm ngoài submission. Chỉ merge bản chốt sau khi đối chiếu protocol/nguồn, ảnh/gold/prediction/trace của cùng lượt và đóng góp đúng thực tế.

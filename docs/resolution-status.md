@@ -1,5 +1,7 @@
 # Kết quả giải quyết các điểm còn thiếu
 
+**Mới nhất — đã tự gán POD theo uỷ quyền người dùng:** ảnh ký gốc đã vào `submission/images/main/pod_01.png`, 616×558; gold APPROVE, has_handwriting=true, box norm1000 [127,771,422,943]. Nhãn do assistant, chưa phải human review độc lập. Prediction main/overlay POD cũ được lưu riêng, chờ API để sinh lại; không dùng metric cũ cho ảnh mới. Xem [biên bản gán nhãn](experiments/user-signed-pod-annotation-20261211/README.md). Không còn phải chờ B gán POD để chạy thử main; vẫn cần nét chữ tiếng Việt có bản chép cho B3/BB và nguồn dữ liệu cuối.
+
 **Cập nhật 11/12/2026 sau POD mới:** đã nhận screenshot có chữ ký người dùng tự vẽ bằng Draw; lưu bản gốc riêng để B duyệt/gán lại gold. Bản thêm câu bằng AI chỉ dùng smoke test. Chạy lại pipeline với bộ candidate mới bị chặn vì API hiện trả `404 ERR_NGROK_3200` (ngrok offline), chưa có metric mới. Test lại đủ 117 pass, hash/kích thước ảnh và chuỗi 28/74 record vẫn khớp. Xem [lượt thử POD và checklist C mới nhất](experiments/pod-ai-acknowledgment-20261211/README.md). Các mô tả thiếu handwriting bên dưới nói về **ảnh canonical cũ**, không phủ nhận chữ ký thật ở candidate vừa nhận.
 
 ## Đã giải quyết

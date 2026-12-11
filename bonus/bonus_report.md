@@ -1,4 +1,4 @@
-> Kết quả thực nghiệm trên candidate, không tự xác nhận 10 điểm hoặc đủ điều kiện nộp. Chuỗi A 74 record giữ nguyên; các nhãn có nguồn được ghi ở bonus_gold.jsonl.
+> Kết quả thực nghiệm lịch sử trên candidate trước khi thay POD bằng chữ ký người dùng thật. Chuỗi A 74 record giữ nguyên; các chỉ số dùng POD cũ chưa áp dụng cho ảnh main mới, cần chạy lại phần phụ thuộc khi API hoạt động. Không tự xác nhận 10 điểm hoặc đủ điều kiện nộp. Index POD hiện không có handwriting_text vì chữ ký không có bản chép đáng tin.
 
 # Lab 25 — Bonus metrics (auto)
 ## B1 Evidence-Aligned Detection

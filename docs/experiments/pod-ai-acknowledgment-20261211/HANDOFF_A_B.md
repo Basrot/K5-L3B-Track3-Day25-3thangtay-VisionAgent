@@ -1,5 +1,7 @@
 # Bàn giao A/B — POD chữ ký gốc
 
+**Đã xử lý theo uỷ quyền mới:** assistant đã gán POD chữ ký gốc và thay ảnh/gold main. B không cần gán từ đầu; có thể kiểm chéo nhãn tại `docs/experiments/user-signed-pod-annotation-20261211/`. Các chỉ dẫn chờ B bên dưới là bàn giao trước lần cập nhật này. A cần lấy nhánh mới nhất trước khi chạy model; main prediction cũ được lưu riêng để tránh dùng nhầm.
+
 Nhánh: `feature/vision-evidence-pipeline`.
 
 ## A — bật API
