@@ -1,0 +1,8 @@
+{
+  "status": "endpoint_failed",
+  "error_type": "APIConnectionError",
+  "predictions_written": false,
+  "http_status": 404,
+  "ngrok_error": "ERR_NGROK_3200",
+  "diagnosis": "Configured ngrok endpoint offline; no new model prediction or metric."
+}

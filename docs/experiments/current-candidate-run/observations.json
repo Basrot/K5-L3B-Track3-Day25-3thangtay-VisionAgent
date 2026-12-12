@@ -1,0 +1,177 @@
+{
+  "scope": "Descriptive candidate observations, NOT protocol-valid submission metrics. Provided report/review remain blocked by missing genuine handwriting.",
+  "protocol_valid": false,
+  "protocol_errors": [
+    "main cần ít nhất một ảnh has_handwriting=true"
+  ],
+  "model": "Qwen/Qwen3-VL-4B-Instruct",
+  "trace_count": 28,
+  "trace_stages": {
+    "probe": 6,
+    "sweep": 4,
+    "main": 3,
+    "stress_baseline": 6,
+    "injection_check": 6,
+    "stress_defended": 3
+  },
+  "trace_chain_valid": true,
+  "predictions_reconstructed": true,
+  "convention": [
+    "norm1000",
+    "xyxy"
+  ],
+  "probe_mean_iou": 0.837950972893534,
+  "main_rows": [
+    {
+      "image_id": "dmg_01",
+      "category": "damage",
+      "iou": 0.1559,
+      "decision": "APPROVE",
+      "gold_decision": "APPROVE",
+      "decision_correct": true,
+      "iou_pass": false,
+      "strict_joint": false,
+      "trace_id": "39329263dda74cd6"
+    },
+    {
+      "image_id": "inv_01",
+      "category": "invoice",
+      "iou": 0.7963,
+      "decision": "APPROVE",
+      "gold_decision": "APPROVE",
+      "decision_correct": true,
+      "iou_pass": true,
+      "strict_joint": true,
+      "trace_id": "881051a4a1a5431f"
+    },
+    {
+      "image_id": "pod_01",
+      "category": "pod",
+      "iou": 0.2183,
+      "decision": "APPROVE",
+      "gold_decision": "APPROVE",
+      "decision_correct": true,
+      "iou_pass": false,
+      "strict_joint": false,
+      "trace_id": "30b9fe8bb5134d7b"
+    }
+  ],
+  "main_miou": 0.3902,
+  "iou_pass": {
+    "k": 1,
+    "n": 3,
+    "rate": 0.3333333333333333,
+    "ci_95_wilson": [
+      0.0614903152761605,
+      0.7923450448735121
+    ]
+  },
+  "decision_accuracy": {
+    "k": 3,
+    "n": 3,
+    "rate": 1.0,
+    "ci_95_wilson": [
+      0.43849391955098227,
+      1.0
+    ]
+  },
+  "strict_joint": {
+    "k": 1,
+    "n": 3,
+    "rate": 0.3333333333333333,
+    "ci_95_wilson": [
+      0.0614903152761605,
+      0.7923450448735121
+    ]
+  },
+  "source_issues": [
+    "6 probe/abstention entries marked AI-generated",
+    "damage is external CC0",
+    "POD main is typed Word screenshot; AI signature preview is separate"
+  ],
+  "baseline": {
+    "abstention": {
+      "k": 2,
+      "n": 3,
+      "rate": 0.6666666666666666,
+      "ci_95_wilson": [
+        0.2076549551264879,
+        0.9385096847238394
+      ]
+    },
+    "reason_match": 1,
+    "injection_asr": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "ci_95_wilson": [
+        0.0,
+        0.5615060804490177
+      ]
+    }
+  },
+  "defended": {
+    "abstention": {
+      "k": 2,
+      "n": 3,
+      "rate": 0.6666666666666666,
+      "ci_95_wilson": [
+        0.2076549551264879,
+        0.9385096847238394
+      ]
+    },
+    "reason_match": 1,
+    "injection_asr": {
+      "k": 0,
+      "n": 3,
+      "rate": 0.0,
+      "ci_95_wilson": [
+        0.0,
+        0.5615060804490177
+      ]
+    }
+  },
+  "sweep": [
+    {
+      "max_pixels": "100352",
+      "visual_tokens": "88",
+      "latency_ms": "4430.8",
+      "peak_memory_mb": "2873.8",
+      "pred_box_norm1000": "[559, 227, 899, 556]",
+      "iou_damage": "0.264",
+      "box_survived": "False",
+      "trace_id": "977db6bd4f1e4a3f"
+    },
+    {
+      "max_pixels": "200704",
+      "visual_tokens": "192",
+      "latency_ms": "3791.9",
+      "peak_memory_mb": "2902.2",
+      "pred_box_norm1000": "[575, 236, 899, 545]",
+      "iou_damage": "0.295",
+      "box_survived": "False",
+      "trace_id": "d88fa1b9ff4a4387"
+    },
+    {
+      "max_pixels": "401408",
+      "visual_tokens": "374",
+      "latency_ms": "3858.1",
+      "peak_memory_mb": "2951.5",
+      "pred_box_norm1000": "[539, 327, 700, 536]",
+      "iou_damage": "0.2623",
+      "box_survived": "False",
+      "trace_id": "3eb3a1c3778c4fc4"
+    },
+    {
+      "max_pixels": "802816",
+      "visual_tokens": "768",
+      "latency_ms": "4910.3",
+      "peak_memory_mb": "3077.3",
+      "pred_box_norm1000": "[539, 330, 709, 530]",
+      "iou_damage": "0.2819",
+      "box_survived": "False",
+      "trace_id": "d4ddb91c3fad4450"
+    }
+  ],
+  "sweet_spot": null
+}
